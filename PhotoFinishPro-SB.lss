@@ -1,0 +1,63 @@
+; Version 1 - 2026 - Created by Brendan Medina
+; 
+
+;;Header
+; This is sent once each time the scoreboard is updated with results. It
+; is sent before any result lines are sent.
+; Line codes:
+;  \00  No variable
+;  \01  Status - TOD/RUNNING/FINISHED/NXTEVT
+;  \02  Event name
+;  \03  Event number
+;  \04  Round number
+;  \05  Heat number
+
+; The following line (if not commented) will tell PFP SB to change layouts.
+; Header
+\13\0d12345\I2
+\13\01%s\03
+\13\02%s\03
+\13\03%s\03
+\13\04%s\03
+\13\05%s\03;;;;
+
+;;Result (TOD)
+; This is sent once for each result line displayed on the scoreboard.
+; Line codes:
+;  \00  No variable
+;  \01  Current Time String (hh:mm:ss XM)
+;  \02  No variable
+;  \03  No variable
+
+;;Result (RUNNING)
+; This is sent once for each result line displayed on the scoreboard.
+; Line codes:
+;  \00  No variable
+;  \01  Current Running Clock String (mm:ss.s)
+;  \02  No variable
+;  \03  No variable
+
+;;Result (FINISHED)
+; This is sent once for each result line displayed on the scoreboard.
+; Line codes:
+;  \00  No variable
+;  \01  Last Name
+;  \02  Place
+;  \03  Result Time
+
+;;Result (NXTEVT)
+; This is sent once for each result line displayed on the scoreboard.
+; Line codes:
+;  \00  No variable
+;  \01  Scheduled Start Time
+;  \02  No Variable
+;  \03  No Variable
+
+; The following line (if not commented) will tell PFP SB to change layouts.
+; Result
+\14\01%s\03
+\14\02%s\03
+\14\03%s\03;;;
+
+;;ResultTrailer
+\13\0d54321\03
